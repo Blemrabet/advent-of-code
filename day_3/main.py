@@ -6,14 +6,13 @@ def artificial_forests_expert(forest: str):
     n = int(math.sqrt(len(forest)))
     if n <= 1:
         return 0
-    for j in range(n-1):
-        for i in range(n-1):
-            curr = i+j*n
+    for y in range(n-1):
+        for x in range(n-1):
+            curr = x + y*n
             if forest[curr] == '#':
-                k = 1
-                for k in range(1, n-i):
-                    for h in range(0, min(i, n - 1 - j - k) + 1):
-                        if forest[curr + k + h*n] == '#' and forest[curr - h + n*k] == '#' and forest[curr - h + n*k + k + n*h] == '#':
+                for dx in range(1, n - x):
+                    for dy in range(0, min(x, n - 1 - y - dx) + 1):
+                        if forest[curr + dx + dy*n] == '#' and forest[curr - dy + n*dx] == '#' and forest[curr - dy + n*dx + dx + n*dy] == '#':
                             res += 1
     return res
 
